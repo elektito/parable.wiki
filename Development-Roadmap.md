@@ -65,3 +65,4 @@ We might want to add these features, too.
 
  - A method of querying types of objects.
  - We might want to let lambda (and macro?) bodies to have multiple forms (the value of the last one is returned). This does not make sense in a purely functional environment, but with side effects (which can become possible through the foreign function interface, it might become useful.
+ - Using integers as a function that can be called with a list (or a string?) and returns an element of that list (or string?).
