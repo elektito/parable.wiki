@@ -22,6 +22,8 @@ These are the fundamental characteristics of Parable:
 
    + The first cell of a list is called "first" not "car" and the remaining part is "rest" not "cdr". Combinations of first and rest have names like frest, rfirst, frfirst, frrest, etc.
 
+   + Instead of a cons primitive, Parable has a prep function which prepends an item to a list.
+
 # Program Execution Stages
 
 A Parable program passes through these stages in order to run:
@@ -59,3 +61,5 @@ Roadmap:
 
 
 lambdas should let multiple forms the last of which is returned. this is useful is we want to add foreign function calls which might have side effects.
+
+stdlib features: list, cond, null, len (works for strings and lists)
