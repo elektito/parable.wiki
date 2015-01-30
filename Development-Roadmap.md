@@ -42,7 +42,7 @@ In order to have a functional and usable Lisp system, the following should be im
 
  - **`&rest` argument.** If the last argument of an argument list is `&rest`, it captures the rest of the argument list from that point on as a list.
 
- - **backquote.** Must be implemented as a macro
+ - **backquote.** It can be implemented as a macro and makes writing other macros a lot easier. The reader should also be extended to accept the shorthand forms of backquote (backtick character), unquote (`,`) and (`,@`).
 
  - **Transformer.** Reads all the top-level forms in one or more files and transforms them into one single form which is to be evaluated.
 
