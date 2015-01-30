@@ -44,22 +44,24 @@ In order to have a functional and usable Lisp system, the following should be im
 
  - **backquote.** Must be implemented as a macro
 
-Reader
-Loader/Transformer
-Interpreter/Compiler
+ - **Transformer.** Reads all the top-level forms in one or more files and transforms them into one single form which is to be evaluated.
 
-Roadmap:
- - destructuring argument lists (useful for macros like cond)
- - &rest argument (needed for cond)
- - backquote: needed for usable macros
- - transformer needed for stdlib: reads a file, parses all the top-level forms in it. Each form is passed to the proper processor function (defun, defmacro, deforeign, etc)
- - foreign function calls.
- - stdlib: a collection of useful functions and macros (cond, null, +, etc).
- - runner: receives a collection of files. transforms them into one, and runs one function.
- - type system
+ - **Foreign Function Interface.** Among the top level forms which the transformer translates, are foreign function declarations. These are transformed into functions with _foreign function call primitives_ in their bodies.
 
+ - **Standard Library.** As many utility functions and macros which help in developing programs with Lisp system. These include functions and macros like these:
 
+   + list: a function that constructs a list from its arguments.
+   + null: returns true if its argument is an empty list, false otherwise.
+   + cond: like Common Lisp cond.
+   + len: returns the length of the given list (and perhaps works on strings, too; we need a way of querying the type of an object or a way of overloading functions).
+   + string manipulation functions: like + (or append), split, substr, etc.
+   + integer operators: +, -, etc.
+   + list manipulation functions: sublist, combinations of first and rest, concatenate (or +), etc.
+   + let and let* and labels: like in Common Lisp.
 
-lambdas should let multiple forms the last of which is returned. this is useful is we want to add foreign function calls which might have side effects.
+# Possible extensions
 
-stdlib features: list, cond, null, len (works for strings and lists)
+We might want to add these features, too.
+
+ - A method of querying types of objects.
+ - We might want to let lambda (and macro?) bodies to have multiple forms (the value of the last one is returned). This does not make sense in a purely functional environment, but with side effects (which can become possible through the foreign function interface, it might become useful.
