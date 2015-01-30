@@ -38,7 +38,7 @@ A Parable program passes through these stages in order to run:
 
 In order to have a functional and usable Lisp system, the following should be implemented. These are expected to be implemented in the given order, although re-ordering is allowed if it makes implementation easier.
 
- - **Destructuring argument lists.** These make writing certain features, like the `cond` macro possible.
+ - **Destructuring argument lists.** These make writing certain macros, like `cond`, easier.
 
  - **`&rest` argument.** If the last argument of an argument list is `&rest`, it captures the rest of the argument list from that point on as a list.
 
