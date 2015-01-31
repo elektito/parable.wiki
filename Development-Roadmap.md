@@ -28,7 +28,7 @@ These are the fundamental characteristics of Parable:
 
 A Parable program passes through these stages in order to run:
 
- - **Reading:** The textutal form of the program is read and converted into an expressions (either atoms or s-expressions).
+ - **Reading:** The textual form of the program is read and converted into an expressions (either atoms or s-expressions).
 
  - **Transforming:** Top-level forms of the program are read and transformed into a single form which is a function call.
 
@@ -40,7 +40,7 @@ In order to have a functional and usable Lisp system, the following should be im
 
  - **Destructuring argument lists.** These make writing certain macros, like `cond`, easier.
 
- - **`&rest` argument.** If the last argument of an argument list is `&rest`, it captures the rest of the argument list from that point on as a list.
+ - **`&rest` arguments.** If the last argument of an argument list is preceded with `&rest`, it captures the rest of the argument list from that point on as a list. This must work in sublists in destructuring argument lists, too.
 
  - **backquote.** It can be implemented as a macro and makes writing other macros a lot easier. The reader should also be extended to accept the shorthand forms of backquote (backtick character), unquote (`,`) and (`,@`).
 
