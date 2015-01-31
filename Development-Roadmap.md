@@ -58,6 +58,8 @@ In order to have a functional and usable Lisp system, the following should be im
    + integer operators: +, -, etc.
    + list manipulation functions: sublist, combinations of first and rest, concatenate (or +), etc.
    + let and let* and labels: like in Common Lisp.
+   + first, second, third, etc.
+   + first and rest combinations (some will be the same as second, third, etc.).
 
 # Possible extensions
 
