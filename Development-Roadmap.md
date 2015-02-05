@@ -32,7 +32,7 @@ A Parable program passes through these stages in order to run:
 
  - **Evaluation:** The single form which was constructed in the previous stages is evaluated.
 
-These stages are normally evoked through a loader. The loader receives a number of .lisp files and a form to evaluate. It then performs the following:
+These stages are normally evoked through a **loader**. The loader receives a number of .lisp files and a form to evaluate. It then performs the following:
 
  - All top-level forms are read and macro-expanded. These must become `define` forms: `(define name value)`. `value` is then evaluated and added to the environment under the given `name` (must be a symbol).
 
