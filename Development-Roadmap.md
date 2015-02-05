@@ -30,9 +30,15 @@ A Parable program passes through these stages in order to run:
 
  - **Reading:** The textual form of the program is read and converted into an expressions (either atoms or s-expressions).
 
- - **Transforming:** Top-level forms of the program are read and transformed into a single form which is a function call.
-
  - **Evaluation:** The single form which was constructed in the previous stages is evaluated.
+
+These stages are normally evoked through a loader. The loader receives a number of .lisp files and a form to evaluate. It then performs the following:
+
+ - All top-level forms are read and macro-expanded. These must become `define` forms: `(define name value)`. `value` is then evaluated and added to the environment under the given `name` (must be a symbol).
+
+ - Each top-level form is macro-expanded and evaluated with the previously loaded forms in the environment.
+
+ - The given form is evaluated with the environment constructed from the `define` forms.
 
 # Roadmap
 
@@ -44,7 +50,7 @@ In order to have a functional and usable Lisp system, the following should be im
 
  - **backquote.** It can be implemented as a macro and makes writing other macros a lot easier. The reader should also be extended to accept the shorthand forms of backquote (backtick character), unquote (`,`) and (`,@`).
 
- - **Transformer.** Reads all the top-level forms in one or more files and transforms them into one single form which is to be evaluated.
+ - **Loader.** Reads all the top-level forms in one or more files, macro-expands them, and if they become `define` forms are added to the environment.
 
  - **Foreign Function Interface.** Among the top level forms which the transformer translates, are foreign function declarations. These are transformed into functions with _foreign function call primitives_ in their bodies.
 
