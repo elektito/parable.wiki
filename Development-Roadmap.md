@@ -66,6 +66,7 @@ In order to have a functional and usable Lisp system, the following should be im
    + let and let* and labels: like in Common Lisp.
    + first, second, third, etc.
    + first and rest combinations (some will be the same as second, third, etc.).
+   + map, mapf (like Common Lisp mapcar), reduce and other higher-order functions.
 
 # Possible extensions
 
