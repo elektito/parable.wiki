@@ -80,10 +80,15 @@ Primitives
    + If both value and lst evaluate to errors, either one might be returned.
    + If lst does not evaluate to a list, `(error :type-error)` is returned.
    + Returns a new list which is identical to lst with value prepended to it as the first element.
+
  - `(fn (params) body)`
+   Creates a function. `params` is the list of function parameters. Function parameters are all symbols. If the last parameter is preceded with a symbol `&`, it accepts zero or more arguments and receives them as a list. `body` is a single form which is evaluated (with the passed arguments bound to function parameters) and its result is returned as the result of the function call.
+
  - `(mac (params) body)`
  - `(apply func args)`
  - `(error type [msg])`
+   Creates an error. `type` must be symbol which denotes the type of the error. `msg` is an optional string attached to the error. A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol, `msg` is not a string or more than two arguments is passed, or less than one, an error of type `:error-error` is returned.
+
  - `(error-type form)`
  - `(error-msg form)`
  - `(typeof value)`
