@@ -49,7 +49,13 @@ Primitives
 ==========
 
  - `(quote form)`
+   Evaluates to `form`, unevaluated.
  - `(if condition then-value else-value)`
+   Evaluates condition:
+   + If it evaluates to `#t`, `then-value` is evaluated and returned.
+   + If it evaluates to `#f`, `else-value` is evaluated and returned.
+   + If it evaluates to an error, that error is returned.
+   + If it evaluates to any other value, an `(error :value-error)` is returned.
  - `(eq value1 value2)`
  - `(first lst)`
  - `(rest lst)`
@@ -60,10 +66,10 @@ Primitives
  - `(error type msg)`
  - `(typeof value)`
  - `(coerce type value)`
- - `(+ value1 value2)`
- - `(- number)`
- - `(* number1 number2)`
- - `(/ number1 number2)`
+ - `(add value1 value2)`
+ - `(negate number)`
+ - `(multiply number1 number2)`
+ - `(divide number1 number2)`
  - `(modulo number1 number2)`
 
 Function Calls
