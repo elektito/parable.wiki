@@ -57,13 +57,25 @@ Primitives
    + If it evaluates to an error, that error is returned.
    + If it evaluates to any other value, an `(error :value-error)` is returned.
  - `(eq value1 value2)`
+   + If either value1 or value2 evaluates to an error, that error is returned.
+   + If both value1 and value2 evaluate to an error, either might be returned.
+   + If value1 and value2 both evaluate to the same atom, `#t` is returned.
+   + Otherwise, `#f` is returned.
  - `(first lst)`
+   + If `lst` is not a list, `(error :type-error)` is returned.
+   + If `lst` is an empty list, `(error :value-error)` is returned.
+   + Otherwise, the first element of the list is returned.
  - `(rest lst)`
+   + If `lst` is not a list, `(error :type-error)` is returned.
+   + If `lst` is an empty list, an empty list is returned.
+   + Otherwise, a list is returned which is identical to `lst` without the first element.
  - `(prep value lst)`
  - `(fn (params) body)`
  - `(mac (params) body)`
  - `(apply func args)`
- - `(error type msg)`
+ - `(error type [msg])`
+ - `(error-type form)`
+ - `(error-msg form)`
  - `(typeof value)`
  - `(coerce type value)`
  - `(add value1 value2)`
