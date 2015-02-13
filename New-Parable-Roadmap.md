@@ -15,15 +15,71 @@ The Language
 Types
 =====
 
- - **symbol**: Are both names and values. Symbols that begin with a colon are called keywords and are self-evaluating.
+ - **symbol**: are both names and values. Symbols that begin with a colon are called keywords and are self-evaluating.
  - **number**. `12`, `-11`, `+14`, `19.1`, `1.4e-8`.
  - **character**: `\x`, `\space`
  - **string**: `"foo"`, `""`.
  - **bool**: `#t` and `#f`.
+ - **errors**: are created by the `error` primitive: `(error type msg)`.
  - **list**: `()`, `(x y z)`.
  - **function**: `(fn (params) body)`
  - **macro**: `(mac (params) body)`
  - **map**: No idea yet as to how maps are best represented but they are a very important data structure.
+
+Forms
+=====
+
+Forms are the building blocks of a Parable program and are one of these:
+
+ - An atom
+ - A primitive.
+ - A function call.
+ - A macro call.
+ - A lookup.
+
+Atoms
+=====
+
+ - Numbers, strings and character literals are self-evaluating.
+ - The special symbols `#f` and `#t` are considered the literal representations of falsity and truth and evaluate to themselves.
+ - Forms consisting of a single symbol are considered variables and evaluate to the value bound to the symbol in the current environment.
+ - Symbols chained with colons, like in `foo:bar:buz` chain functions or keys/indices.
+
+Primitives
+==========
+
+ - `(quote form)`
+ - `(if condition then-value else-value)`
+ - `(eq value1 value2)`
+ - `(first lst)`
+ - `(rest lst)`
+ - `(prep value lst)`
+ - `(fn (params) body)`
+ - `(mac (params) body)`
+ - `(apply func args)`
+ - `(error type msg)`
+ - `(typeof value)`
+ - `(coerce type value)`
+ - `(+ value1 value2)`
+ - `(- number)`
+ - `(* number1 number2)`
+ - `(/ number1 number2)`
+ - `(modulo number1 number2)`
+
+Function Calls
+==============
+
+A form `(func x1 ... xn)` in which func evaluates to a function and there is zero or more _xj_s, is a function call. x1 through xj are evaluated and passed as the function arguments.
+
+Macro Calls
+===========
+
+A form `(macro x1 ... xn)` in which macro evaluates to a macro and there is zero or more _xj_s, is a macro call. The arguments are passed to the macro without being evaluated and the result is evaluated again.
+
+Key/Index Lookups
+=================
+
+A form `(key value)` is a lookup. If value evaluates to a list, key must be an integer and looks up for that index in the list. If value evaluates to a map, key is any hashable type and is looked up in the map. The result of the lookup is result of evaluation.
 
 The Implementation
 ==================
