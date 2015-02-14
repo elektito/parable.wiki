@@ -106,17 +106,31 @@ Primitives
 Function Calls
 ==============
 
-A form `(func x1 ... xn)` in which func evaluates to a function and there is zero or more _xj_s, is a function call. x1 through xj are evaluated and passed as the function arguments.
+A form `(func x1 ... xn)` in which func evaluates to a function and there is zero or more xjs, is a function call. x1 through xj are evaluated and passed as the function arguments.
 
 Macro Calls
 ===========
 
-A form `(macro x1 ... xn)` in which macro evaluates to a macro and there is zero or more _xj_s, is a macro call. The arguments are passed to the macro without being evaluated and the result is evaluated again.
+A form `(macro x1 ... xn)` in which macro evaluates to a macro and there is zero or more xjs, is a macro call. The arguments are passed to the macro without being evaluated and the result is evaluated again.
 
 Key/Index Lookups
 =================
 
 A form `(key value)` is a lookup. If value evaluates to a list, key must be an integer and looks up for that index in the list. If value evaluates to a map, key is any hashable type and is looked up in the map. The result of the lookup is result of evaluation.
+
+Standard Library
+================
+
+Parable is a small language at its core so it needs a good number of library functions and macros to be useful. Some planned items follow:
+
+ - backquote
+ - `(+ & args)`: works with any number of numbers, strings, characters and lists.
+   + If arguments are of the same type, an error of type `:type-error` is returned.
+   + If any of the arguments are errors, one of them is returned.
+   + If no arguments are passed, `0` is returned.
+   + If numbers are passed, their sum is returned.
+   + If strings are passed, the concatenation of them is returned.
+   + If characters are passed, a string of them is returned.
 
 The Implementation
 ==================
