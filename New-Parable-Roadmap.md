@@ -90,7 +90,11 @@ Primitives
    Creates an error. `type` must be symbol which denotes the type of the error. `msg` is an optional string attached to the error. A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol, `msg` is not a string or more than two arguments is passed, or less than one, an error of type `:error-error` is returned.
 
  - `(error-type form)`
+   Returns the type of an error. If `form` does not evaluate to an error an error of type `:error-error` is returned.
+
  - `(error-msg form)`
+   Returns the message attached to an error. If `form` does not evaluate to an error an error of type `:error-error` is returned.
+
  - `(typeof value)`
  - `(coerce type value)`
  - `(add value1 value2)`
