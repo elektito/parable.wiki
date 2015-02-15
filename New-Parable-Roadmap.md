@@ -133,6 +133,7 @@ Parable is a small language at its core so it needs a good number of library fun
    + If strings are passed, the concatenation of them is returned.
    + If characters are passed, a string of them is returned.
  - string: takes any number of arguments and mashes them into one string. For example, `(string 99 " bottles of " 'bee \r)` results to "99 bottles of beer" (taken from Arc).
+ - `(assert form)`: is a function that returns `#t` if `form` evaluates to `#t`, otherwise returns an error of type `:assert-error`.
 
 The Implementation
 ==================
