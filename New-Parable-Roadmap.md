@@ -102,6 +102,7 @@ Primitives
  - `(multiply number1 number2)`
  - `(divide number1 number2)`
  - `(modulo number1 number2)`
+ - `(lt value1 value2)`: compares value1 and value2.
 
 Function Calls
 ==============
