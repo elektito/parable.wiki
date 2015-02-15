@@ -137,3 +137,8 @@ The Implementation
 ==================
 
 Parable is currently an interpreter written in Python, though I hope it will become a self-hosting compiler one day.
+
+Future
+======
+
+A module system will probably prove very useful both as a way of modularizing code and a method of preventing name clashes.
