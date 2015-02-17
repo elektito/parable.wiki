@@ -86,23 +86,23 @@ Primitives
 
  - `(mac (params) body)`
  - `(apply func args)`
- - `(error type [msg])`
-   Creates an error. `type` must be symbol which denotes the type of the error. `msg` is an optional string attached to the error. A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol, `msg` is not a string or more than two arguments is passed, or less than one, an error of type `:error-error` is returned.
+ - `(error type & attrs)`
+   Creates an error. `type` must evaluate to a symbol which denotes the type of the error. `attrs` are any number of attributes that will be attached as is to the error (an association list is a good option). A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol or is not present, an error of type `:error-error` is returned.
 
  - `(error-type form)`
    Returns the type of an error. If `form` does not evaluate to an error an error of type `:error-error` is returned.
 
- - `(error-msg form)`
-   Returns the message attached to an error. If `form` does not evaluate to an error an error of type `:error-error` is returned.
+ - `(error-attrs form)`
+   Returns the attributes attached to the error. If `form` does not evaluate to an error, an error of type `:error-error` is returned.
 
- - `(typeof value)`
+ - `(type value)`
  - `(coerce type value)`
- - `(add value1 value2)`
- - `(negate number)`
- - `(multiply number1 number2)`
- - `(divide number1 number2)`
- - `(modulo number1 number2)`
- - `(lt value1 value2)`: compares value1 and value2.
+ - `(iadd value1 value2)`
+ - `(ineg n)`
+ - `(imul n1 n2)`
+ - `(idiv n1 n2)`
+ - `(imod n1 n2)`
+ - `(ilt n1 n2)`: compares n1 and n2; returns `#t` if n1 < n2, `#f` otherwise.
 
 Function Calls
 ==============
@@ -134,6 +134,7 @@ Parable is a small language at its core so it needs a good number of library fun
    + If characters are passed, a string of them is returned.
  - string: takes any number of arguments and mashes them into one string. For example, `(string 99 " bottles of " 'bee \r)` results to "99 bottles of beer" (taken from Arc).
  - `(assert form)`: is a function that returns `#t` if `form` evaluates to `#t`, otherwise returns an error of type `:assert-error`.
+ - `(assoc item alist)` returns the specified item in the given association list. An association list is not defined like in Common Lisp; instead of `((key1 value1) (key2 value2) ... (keyn valuen))` we'll use the simpler form `(key1 value1 key2 value2 ... keyn valuen)`.
 
 The Implementation
 ==================
