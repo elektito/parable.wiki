@@ -84,8 +84,10 @@ Primitives
  - `(fn (params) body)`
    Creates a function. `params` is the list of function parameters. Function parameters are all symbols. If the last parameter is preceded with a symbol `&`, it accepts zero or more arguments and receives them as a list. `body` is a single form which is evaluated (with the passed arguments bound to function parameters) and its result is returned as the result of the function call.
 
- - `(mac (params) body)`
- - `(apply func args)`
+ - `(mac (params) body)` creates a macro. The definition is similar to a function, except that the argument list is destructuring.
+
+ - `(apply func args)` applies the given args (a list) to the given function; i.e. the function will be called with the items of the list as arguments.
+
  - `(error type & attrs)`
    Creates an error. `type` must evaluate to a symbol which denotes the type of the error. `attrs` are any number of attributes that will be attached as is to the error (an association list is a good option). A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol or is not present, an error of type `:error-error` is returned.
 
@@ -95,8 +97,10 @@ Primitives
  - `(error-attrs form)`
    Returns the attributes attached to the error. If `form` does not evaluate to an error, an error of type `:error-error` is returned.
 
- - `(type value)`
- - `(coerce type value)`
+ - `(type value)` returns the type of the given value as a symbol: `symbol`, `bool`, `int`, `float`, `char`, `string`, `list`, `map`.
+
+ - `(coerce value type)` converts the given value to the type specified by a symbol (the same symbols returned by the `type` primitive must be used). If `type` is invalid or the conversion is not possible, `(error :coercion-error)` is returned.
+
  - `(iadd value1 value2)`
  - `(ineg n)`
  - `(imul n1 n2)`
@@ -134,7 +138,7 @@ Parable is a small language at its core so it needs a good number of library fun
    + If characters are passed, a string of them is returned.
  - string: takes any number of arguments and mashes them into one string. For example, `(string 99 " bottles of " 'bee \r)` results to "99 bottles of beer" (taken from Arc).
  - `(assert form)`: is a function that returns `#t` if `form` evaluates to `#t`, otherwise returns an error of type `:assert-error`.
- - `(assoc item alist)` returns the specified item in the given association list. An association list is not defined like in Common Lisp; instead of `((key1 value1) (key2 value2) ... (keyn valuen))` we'll use the simpler form `(key1 value1 key2 value2 ... keyn valuen)`.
+ - `(assoc item alist)` returns the first occurrence of item in the given association list. An association list is not defined like in Common Lisp; instead of `((key1 value1) (key2 value2) ... (keyn valuen))` we'll use the simpler form `(key1 value1 key2 value2 ... keyn valuen)`.
 
 The Implementation
 ==================
