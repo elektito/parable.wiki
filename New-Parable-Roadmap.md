@@ -105,12 +105,26 @@ Primitives
 
  - `(coerce value type)` converts the given value to the type specified by a symbol (the same symbols returned by the `type` primitive must be used). If `type` is invalid or the conversion is not possible, `(error :coercion-error)` is returned.
 
- - `(iadd value1 value2)`
+ - `(iadd n1 n2)`
  - `(ineg n)`
  - `(imul n1 n2)`
  - `(idiv n1 n2)`
  - `(imod n1 n2)`
  - `(ilt n1 n2)`: compares n1 and n2; returns `#t` if n1 < n2, `#f` otherwise.
+ - `(ieq n1 n2)`
+ - `(igt n1 n2)`
+ - `(fadd n1 n2)`
+ - `(fneg n)`
+ - `(fmul n1 n2)`
+ - `(fdiv n1 n2)`
+ - `(fmod n1 n2)`
+ - `(flt n1 n2)`: compares n1 and n2; returns `#t` if n1 < n2, `#f` otherwise.
+ - `(feq n1 n2)`
+ - `(fgt n1 n2)`
+ - `(scat str1 str2)`
+ - `(sfirst str)`
+ - `(srest str)
+ - `(slen str)`
 
 Function Calls
 ==============
@@ -133,6 +147,16 @@ Standard Library
 Parable is a small language at its core so it needs a good number of library functions and macros to be useful. Some planned items follow:
 
  - backquote
+ - null?
+ - atom?
+ - list?
+ - string?
+ - integer?
+ - float?
+ - character?
+ - symbol?
+ - function?
+ - macro?
  - `(+ & args)`: works with any number of numbers, strings, characters and lists.
    + If arguments are of the same type, an error of type `:type-error` is returned.
    + If any of the arguments are errors, one of them is returned.
