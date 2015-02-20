@@ -41,7 +41,7 @@ Forms are the building blocks of a Parable program and are one of these:
 Atoms
 =====
 
- - Numbers, strings and character literals are self-evaluating.
+ - Integers, floats, strings and character literals are self-evaluating.
  - The special symbols `#f` and `#t` are considered the literal representations of falsity and truth and evaluate to themselves.
  - Forms consisting of a single symbol are considered variables and evaluate to the value bound to the symbol in the current environment.
  - Symbols chained with colons, like in `foo:bar:buz` chain functions or keys/indices.
@@ -159,11 +159,11 @@ Parable is a small language at its core so it needs a good number of library fun
  - symbol?
  - function?
  - macro?
- - `(+ & args)`: works with any number of numbers, strings, characters and lists.
+ - `(+ & args)`: works with any number of integers, floats, strings, characters and lists.
    + If arguments are of the same type, an error of type `:type-error` is returned.
    + If any of the arguments are errors, one of them is returned.
    + If no arguments are passed, `0` is returned.
-   + If numbers are passed, their sum is returned.
+   + If integers and floats are passed, their sum is returned (if at least one float is present, a float is returned, otherwise the result is an integer).
    + If strings are passed, the concatenation of them is returned.
    + If characters are passed, a string of them is returned.
  - string: takes any number of arguments and mashes them into one string. For example, `(string 99 " bottles of " 'bee \r)` results to "99 bottles of beer" (taken from Arc).
