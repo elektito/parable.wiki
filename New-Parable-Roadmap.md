@@ -8,7 +8,7 @@ The Language
 
  - Parable is a Lisp-1; there is only one namespace for all kinds of names.
  - Parable has first-class and anonymous functions and macros.
- - Parable core types are: bool, number, string, character, symbol, function, macro, list, map and error.
+ - Parable core types are: bool, integer, float, string, character, symbol, function, macro, list, map and error.
  - Parble core operators provide ways of manipulating these types.
  - There is no cons type. We have only lists.
 
@@ -16,7 +16,8 @@ Types
 =====
 
  - **symbol**: are both names and values. Symbols that begin with a colon are called keywords and are self-evaluating.
- - **number**. `12`, `-11`, `+14`, `19.1`, `1.4e-8`.
+ - **integer**. `12`, `-11`, `+14`
+ - **float**. `19.1`, `1.4e-8`.
  - **character**: `\x`, `\space`
  - **string**: `"foo"`, `""`.
  - **bool**: `#t` and `#f`.
