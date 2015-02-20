@@ -51,28 +51,32 @@ Primitives
  - `(quote form)`
    Evaluates to `form`, unevaluated.
 
- - `(if condition then-value else-value)`
-   Evaluates condition:
-   + If it evaluates to `#t`, `then-value` is evaluated and returned.
-   + If it evaluates to `#f`, `else-value` is evaluated and returned.
+ - `(if condition then else)`
+   `condition` is evaluated:
+   + If it evaluates to `#t`, `then` is evaluated and returned.
+   + If it evaluates to `#f`, `else` is evaluated and returned.
    + If it evaluates to an error, that error is returned.
    + If it evaluates to any other value, an `(error :value-error)` is returned.
 
- - `(eq value1 value2)`
-   + If either value1 or value2 evaluates to an error, that error is returned.
-   + If both value1 and value2 evaluate to an error, either might be returned.
-   + If value1 and value2 both evaluate to the same atom, `#t` is returned.
+ - `(eq v u)`
+   `v` and `u` are evaluated:
+   + If either `v` or `u` evaluates to an error, that error is returned.
+   + If both `v` and `u` evaluate to an error, either might be returned.
+   + If `v` and `u` both evaluate to the same atom, `#t` is returned.
    + Otherwise, `#f` is returned.
 
  - `(first lst)`
-   + If `lst` is not a list, `(error :type-error)` is returned.
-   + If `lst` is an empty list, `(error :value-error)` is returned.
+   `lst` is evaluated:
+   + If it evaluates to an error, that error is returned.
+   + If it evaluates to something other than a list, `(error :type-error)` is returned.
+   + If it evaluates to an empty list, `(error :value-error)` is returned.
    + Otherwise, the first element of the list is returned.
 
  - `(rest lst)`
+   `lst` is evaluated:
    + If lst evaluates to an error, that error is returned.
-   + If `lst` is not a list, `(error :type-error)` is returned.
-   + If `lst` is an empty list, an empty list is returned.
+   + If it evaluates to something other than a list, `(error :type-error)` is returned.
+   + If evaluates to an empty list, an empty list is returned.
    + Otherwise, a list is returned which is identical to `lst` without the first element.
 
  - `(prep value lst)`
@@ -111,7 +115,7 @@ Primitives
 Function Calls
 ==============
 
-A form `(func x1 ... xn)` in which func evaluates to a function and there is zero or more xjs, is a function call. x1 through xj are evaluated and passed as the function arguments.
+A form `(func x1 ... xn)` in which func evaluates to a function and there is zero or more xjs, is a function call. x1 through xj are evaluated and passed as the function arguments. If func evalutes to an error that error is returned. If an xj evaluates to an error that error is returned. If more than one evaluates to an error, either might be returned.
 
 Macro Calls
 ===========
