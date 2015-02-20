@@ -20,7 +20,7 @@ Types
  - **character**: `\x`, `\space`
  - **string**: `"foo"`, `""`.
  - **bool**: `#t` and `#f`.
- - **errors**: are created by the `error` primitive: `(error type msg)`.
+ - **errors**: are created by the `error` primitive: `(error type & attrs)`.
  - **list**: `()`, `(x y z)`.
  - **function**: `(fn (params) body)`
  - **macro**: `(mac (params) body)`
