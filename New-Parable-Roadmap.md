@@ -62,7 +62,8 @@ Primitives
    `v` and `u` are evaluated:
    + If either `v` or `u` evaluates to an error, that error is returned.
    + If both `v` and `u` evaluate to an error, either might be returned.
-   + If `v` and `u` both evaluate to the same atom, `#t` is returned.
+   + If `v` and `u` are not both symbols returns `(error :type-error)`.
+   + If `v` and `u` both evaluate to the same symbol, `#t` is returned.
    + Otherwise, `#f` is returned.
 
  - `(first lst)`
@@ -123,7 +124,7 @@ Primitives
  - `(fgt n1 n2)`
  - `(scat str1 str2)`
  - `(sfirst str)`
- - `(srest str)
+ - `(srest str)`
  - `(slen str)`
 
 Function Calls
