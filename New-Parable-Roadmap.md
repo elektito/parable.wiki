@@ -127,6 +127,7 @@ Primitives
  - `(sfirst str)`
  - `(srest str)`
  - `(slen str)`
+ - `(do form1 form2 ... formn)`: evaluates all forms sequentially and returns the value of the last one if neither evaluates to an error. If any of the forms evaluates to an error, the rest are not evaluated anymore and that error is returned.
 
 Function Calls
 ==============
