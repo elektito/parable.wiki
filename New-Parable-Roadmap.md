@@ -124,7 +124,7 @@ Primitives
  - `(feq n1 n2)`
  - `(fgt n1 n2)`
  - `(scat str1 str2)`
- - `(sslice str)`
+ - `(sslice str idx len)`: similar to Python: `str[idx:idx+len]`
  - `(slen str)`
  - `(do form1 form2 ... formn)`: evaluates all forms sequentially and returns the value of the last one if neither evaluates to an error. If any of the forms evaluates to an error, the rest are not evaluated anymore and that error is returned.
 
