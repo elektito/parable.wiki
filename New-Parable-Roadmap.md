@@ -136,7 +136,7 @@ A form `(func x1 ... xn)` in which func evaluates to a function and there is zer
 Macro Calls
 ===========
 
-A form `(macro x1 ... xn)` in which macro evaluates to a macro and there is zero or more xjs, is a macro call. The arguments are passed to the macro without being evaluated and the result is evaluated again.
+A form `(mac x1 ... xn)` in which macro evaluates to a macro and there is zero or more xjs, is a macro call. The arguments are passed to the macro without being evaluated and the result is evaluated again.
 
 Key/Index Lookups
 =================
