@@ -97,11 +97,13 @@ Primitives
  - `(error type & attrs)`
    Creates an error. `type` must evaluate to a symbol which denotes the type of the error. `attrs` are any number of attributes that will be attached as is to the error (an association list is a good option). A traceback to the current place in the call stack is also attached to the error object. If `type` is not a symbol or is not present, an error of type `:type-error` is returned.
 
+ - `(error-hold form)`: returns a list of two values `(is-error boxed-error)`. The first value, `is-error` is a boolean which determines whether `form` evaluated to an error or not. The second value, `boxed-error`, is the error converted to a list, the first item of which being the symbol `error`, the second the error type, and after those come the error attributes.
+
  - `(error-type form)`
-   Returns the type of an error. If `form` does not evaluate to an error an error of type `:type-error` is returned.
+   Returns the type of an error. `form` must evaluate to an error, or a list like those returned by the `error-hold` form. If `form` is neither, `:type-error` is returned. If no form or more than one is specified, `:arg-error` is returned.
 
  - `(error-attrs form)`
-   Returns the attributes attached to the error. If `form` does not evaluate to an error, an error of type `:type-error` is returned.
+   Returns the attributes attached to the error. `form` must evaluate to an error, or a list like those returned by the `error-hold` form. If `form` is neither, `:type-error` is returned. If no form or more than one is specified, `:arg-error` is returned.
 
  - `(type value)` returns the type of the given value as a symbol: `symbol`, `bool`, `int`, `float`, `char`, `string`, `list`, `map`.
 
